@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все категории</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #121212, #1c1f24 80%);
+            font-family: "Poppins", sans-serif;
+            color: #e9ecef;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 700;
+            color: #00d9ff;
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .category-card {
+            position: relative;
+            border: none;
+            border-radius: 20px;
+            text-align: center;
+            padding: 2rem 1rem;
+            min-height: 220px;
+            color: #fff;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(145deg, rgba(0,217,255,0.2), rgba(0,217,255,0.1));
+            box-shadow: 0 8px 30px rgba(0,217,255,0.4);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0,217,255,0.6);
+        }
+
+        .category-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+        }
+
+        .category-card:hover .category-name {
+            color: #00f0ff;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #adb5bd;
+            font-size: 1.1rem;
+            margin-top: 3rem;
+        }
+
+        /* Анимация появления */
+        .category-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h1>Все категории</h1>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        {% for category in categories %}
+        <div class="col">
+            <div class="category-card shadow-sm">
+                <div class="category-icon">
+                    <i class="bi {{ category.icon_name }}"></i>
+                </div>
+                <div class="category-name">
+                    {{ category.category_name }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="empty-msg">Категорий пока нет 😢</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

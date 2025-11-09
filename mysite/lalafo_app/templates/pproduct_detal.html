@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.product_name }}</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe4e1, #fff0f0);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 40px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      width: 420px;
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 25px;
+    }
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-bottom: 3px solid #ff8c94;
+    }
+    h2 {
+      margin: 15px 0 10px;
+      color: #333;
+      font-size: 22px;
+    }
+    .price {
+      color: #008000;
+      font-weight: bold;
+    }
+    .info {
+      color: #444;
+      font-size: 15px;
+    }
+    .description {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 20px;
+      color: #333;
+    }
+    .date {
+      color: #777;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #ff6b6b;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin: 10px 5px;
+      transition: background-color 0.3s;
+    }
+    .btn:hover {
+      background-color: #ff4c4c;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+    {% else %}
+      <img src="https://via.placeholder.com/400x260?text=Нет+изображения" alt="Нет изображения">
+    {% endif %}
+
+    <h2>{{ product.product_name }}</h2>
+    <p class="price">💰 {{ product.price }} сом</p>
+    <p class="info">📞 {{ product.phone_number }}</p>
+    <div class="description">
+      📝 {{ product.description }}
+    </div>
+    <p class="date">📅 {{ product.created_date }}</p>
+
+    <a href="{% url 'product_update' product.pk %}" class="btn">✏ Изменить</a>
+    <a href="{% url 'product_list' %}" class="btn">⬅ Назад</a>
+    <a href="{% url 'product_delete' product.pk %}">Удалить</a>
+  </div>
+</body>
+</html>

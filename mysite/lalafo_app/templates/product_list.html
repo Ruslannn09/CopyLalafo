@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Все товары</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe4e1, #fff0f0);
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 18px;
+      width: 280px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-bottom: 3px solid #ff8c94;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .product-title a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 700;
+      font-size: 18px;
+      transition: color 0.2s ease;
+    }
+    .product-title a:hover {
+      color: #ff5a5f;
+    }
+    .product-price {
+      color: #008000;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .date {
+      color: #777;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .btn {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 25px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 40px;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #ff4c4c;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Все товары</h1>
+
+<div class="container">
+  {% for i in products %}
+  <div class="card">
+    {% if i.image %}
+      <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+    {% else %}
+      <img src="https://via.placeholder.com/300x200?text=Нет+изображения" alt="Нет изображения">
+    {% endif %}
+    <div class="card-content">
+      <div class="product-title">
+        <a href="{% url 'product_detal' i.pk %}">
+          {{ i.product_name }}
+        </a>
+      </div>
+      <div class="product-price">💰 {{ i.price }} сом</div>
+      <p class="date">📅 {{ i.created_date }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<a href="{% url 'product_create' %}" class="btn">➕ Добавить объявление</a>
+
+</body>
+</html>
